@@ -102,16 +102,18 @@ Each section is a **separate, reusable component**:
 ### Development
 
 ```bash
-npm run dev
+pnpm dev
 # Server: http://localhost:3000
 ```
 
 ### Production Build
 
 ```bash
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
+
+> **Package Manager:** Using **pnpm** for better performance and disk space efficiency.
 
 ## 📝 Adding New Sections
 

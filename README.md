@@ -1,24 +1,36 @@
 # 🏥 Hospital Management System - Frontend
 
+[![pnpm](https://img.shields.io/badge/maintained%20with-pnpm-cc00ff.svg?style=flat-square)](https://pnpm.io/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5.3-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
+
 Modern, responsive hospital management system frontend built with **Next.js 16**, **TypeScript**, and **Tailwind CSS v4**.
 
 ## 🚀 Quick Start
 
 ```bash
-# Install dependencies
-npm install
+# Install dependencies (using pnpm)
+pnpm install
 
 # Run development server
-npm run dev
+pnpm dev
 
 # Build for production
-npm run build
+pnpm build
 
 # Start production server
-npm start
+pnpm start
+
+# Lint code
+pnpm lint
 ```
 
-**Live Server:** http://localhost:3000
+**DEV Server:** http://localhost:3000
+
+**Live Server:** https://hospital-management-rho-rust.vercel.app/
+
+> **Note:** This project uses **pnpm** as the package manager for better performance and disk space efficiency.
 
 ## ✨ Features
 
