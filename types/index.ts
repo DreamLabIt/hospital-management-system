@@ -35,5 +35,22 @@ export type Stat = {
 // About item type
 export type AboutItem = {
   title: string;
-  description: string;
+  content: string;
+};
+
+// Gallery image type
+export type GalleryImage = {
+  src: string;
+  alt: string;
+  caption: string;
+};
+
+// Testimonial type
+export type Testimonial = {
+  name: string;
+  age: number;
+  treatment: string;
+  image: string;
+  rating: number;
+  text: string;
 };
