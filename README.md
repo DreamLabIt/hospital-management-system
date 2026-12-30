@@ -1,4 +1,4 @@
-# 🏥 Hospital Management System - Frontend
+# 🏥 DreamLab Hospital - Frontend
 
 [![pnpm](https://img.shields.io/badge/maintained%20with-pnpm-cc00ff.svg?style=flat-square)](https://pnpm.io/)
 [![Next.js](https://img.shields.io/badge/Next.js-16.5.3-black?style=flat-square&logo=next.js)](https://nextjs.org/)
