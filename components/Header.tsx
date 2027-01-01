@@ -8,6 +8,7 @@ import type { MenuItem } from "@/types";
 
 export default function Header() {
   const [isSticky, setIsSticky] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,44 +18,64 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMobileOpen(false);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [mobileOpen]);
+
   return (
     <header
       className={`px-5 md:px-20 lg:px-32 xl:px-40 py-4 transition-all duration-300 animate-slide-down ${
         isSticky
-          ? "fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-md z-50"
-          : ""
+          ? "fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-md z-60"
+          : "relative z-60"
       }`}
     >
       <nav className="flex items-center gap-4 md:gap-6 border border-[#dceae4] rounded-xl p-2.5 flex-wrap bg-white hover-lift">
         {/* Logo */}
-        <a href="/" className="shrink-0 hover-scale">
+        <Link
+          href="/"
+          className="shrink-0 hover-scale"
+          onClick={() => setMobileOpen(false)}
+        >
           <img
             src="/logo.webp"
             alt="DreamLab Hospital"
             width={130}
             className="rounded-none"
           />
-        </a>
+        </Link>
 
         {/* Menu Items */}
         <div className="hidden lg:flex gap-5 flex-1 font-medium text-sm">
           {menuItems.map((item: MenuItem) => (
             <div
               key={item.label}
-              className="relative group cursor-pointer flex items-center gap-1 hover-scale"
+              className="relative group flex items-center gap-1"
               tabIndex={0}
             >
-              {item.label}
+              <Link
+                href={item.href}
+                className="inline-flex items-center gap-1 hover:text-[#0d8a5f] transition-colors duration-200 hover-scale"
+              >
+                {item.label}
+              </Link>
               {item.subItems.length > 0 && (
                 <>
-                  <FiChevronDown className="text-xs transition-transform duration-300 group-hover:rotate-180" />
-                  <ul className="hidden group-hover:block group-focus-within:block absolute top-full left-0 bg-white border border-[#dceae4] rounded-lg p-2 w-48 z-50 shadow-lg animate-slide-down">
+                  <FiChevronDown className="text-xs transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180" />
+                  <ul className="hidden group-hover:block group-focus-within:block absolute top-full left-0 bg-white border border-[#dceae4] rounded-lg p-2 w-56 z-200 shadow-lg animate-slide-down">
                     {item.subItems.map((subItem) => (
-                      <li
-                        key={subItem}
-                        className="p-1.5 hover:bg-gray-50 rounded cursor-pointer transition-colors duration-200"
-                      >
-                        {subItem}
+                      <li key={subItem.href}>
+                        <Link
+                          href={subItem.href}
+                          className="block p-1.5 hover:bg-gray-50 rounded transition-colors duration-200"
+                        >
+                          {subItem.label}
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -97,7 +118,10 @@ export default function Header() {
         {/* Mobile Menu Toggle */}
         <button
           className="lg:hidden ml-2 p-2 text-[#0f6b45] hover-scale"
-          aria-label="Menu"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-nav"
+          onClick={() => setMobileOpen((v) => !v)}
         >
           <svg
             className="w-6 h-6"
@@ -109,10 +133,48 @@ export default function Header() {
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeWidth={2}
-              d="M4 6h16M4 12h16M4 18h16"
+              d={
+                mobileOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"
+              }
             />
           </svg>
         </button>
+
+        {/* Mobile Menu */}
+        {mobileOpen && (
+          <div
+            id="mobile-nav"
+            className="w-full lg:hidden border-t border-[#dceae4] pt-3 mt-1 animate-slide-down"
+          >
+            <div className="flex flex-col gap-1">
+              {menuItems.map((item: MenuItem) => (
+                <div key={item.label} className="rounded-lg">
+                  <Link
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="block px-2 py-2 font-semibold text-sm text-gray-800 hover:bg-gray-50 rounded-md"
+                  >
+                    {item.label}
+                  </Link>
+                  {item.subItems.length > 0 && (
+                    <div className="pl-3 pb-1">
+                      {item.subItems.map((subItem) => (
+                        <Link
+                          key={subItem.href}
+                          href={subItem.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="block px-2 py-1.5 text-sm text-gray-600 hover:text-[#0d8a5f] hover:bg-gray-50 rounded-md"
+                        >
+                          {subItem.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </nav>
     </header>
   );

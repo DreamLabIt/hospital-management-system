@@ -8,7 +8,7 @@ const Tag = ({ children }: { children: string }) => (
 
 export default function HeroSection() {
   return (
-    <section className="px-5 md:px-20 lg:px-32 xl:px-40 py-14 md:py-20 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+    <section className="relative z-0 px-5 md:px-20 lg:px-32 xl:px-40 py-14 md:py-20 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
       <div className="animate-slide-right">
         <div className="animate-fade-in">
           <Tag>10,000+ Happy Patient</Tag>

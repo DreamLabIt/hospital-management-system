@@ -1,7 +1,13 @@
 // Menu types
+export type MenuSubItem = {
+  label: string;
+  href: string;
+};
+
 export type MenuItem = {
   label: string;
-  subItems: string[];
+  href: string;
+  subItems: MenuSubItem[];
 };
 
 // Department type
